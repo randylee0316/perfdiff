@@ -29,9 +29,8 @@ rarely flagged.
 
 ## Status
 
-Early development: **perfdiff does not run end to end yet.** The interfaces, data
-types and tests are in place, and most stages still raise `NotImplementedError`.
-Tests for those stages are marked as expected failures.
+Early development. The code is not published yet, so perfdiff cannot be installed
+or run from this repository. This README describes the planned design.
 
 ## Roadmap
 
@@ -43,21 +42,9 @@ Tests for those stages are marked as expected failures.
 - [ ] Validation: false-positive calibration and power curves
 - [ ] GitHub Action that comments on pull requests
 
-## Development
-
-Requires Python 3.11 or newer.
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-pytest -q
-```
-
-On macOS, `py-spy` needs `sudo`.
-
 ## Validation
 
 The method will be checked on simulated profiles with known effects:
 
-- `experiments/aa_calibration.py`: false-positive rate when nothing changed
-- `experiments/power.py`: detection rate for 2%, 5% and 10% slowdowns
+- **Calibration**: false-positive rate when nothing changed
+- **Power**: detection rate for 2%, 5% and 10% slowdowns
