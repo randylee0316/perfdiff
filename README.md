@@ -53,6 +53,7 @@ simulator models per-pair machine drift, run-to-run noise and profiler sampling
 noise. Optional stress settings add heavy-tailed noise, run-wide outliers,
 run-order effects and slowdown trends.
 
+Planned checks:
 
 - **Calibration**: false-positive rate when nothing changed
 - **Power**: detection rate for 2%, 5% and 10% slowdowns
