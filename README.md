@@ -29,12 +29,16 @@ rarely flagged.
 
 ## Status
 
-Early development. The code is not published yet, so perfdiff cannot be installed
-or run from this repository. This README describes the planned design.
+Early development. Only the profile simulator
+([`src/perfdiff/sim/generate.py`](src/perfdiff/sim/generate.py)) is published so
+far. It depends on modules that are not yet published, so perfdiff cannot be
+installed or run from this repository. The rest of this README describes the
+planned design.
 
 ## Roadmap
 
-- [ ] Simulated profiles and the statistics engine
+- [x] Profile simulator with known effects
+- [ ] Statistics engine
 - [ ] Stack parsing and call trees
 - [ ] Worktree management
 - [ ] Paired runner on top of `py-spy`
@@ -44,7 +48,11 @@ or run from this repository. This README describes the planned design.
 
 ## Validation
 
-The method will be checked on simulated profiles with known effects:
+The method will be checked on simulated profiles with known effects. The
+simulator models per-pair machine drift, run-to-run noise and profiler sampling
+noise. Optional stress settings add heavy-tailed noise, run-wide outliers,
+run-order effects and slowdown trends.
+
 
 - **Calibration**: false-positive rate when nothing changed
 - **Power**: detection rate for 2%, 5% and 10% slowdowns
